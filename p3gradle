@@ -1,0 +1,66 @@
+Build.Gradle
+
+plugins {
+    id 'java'
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.8.1'
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.28.1' // use the latest stable version
+    testImplementation 'org.testng:testng:7.4.0' // use the latest stable version
+}
+
+application {
+    mainClass = 'com.example.Main'
+}
+
+test {
+    useTestNG()
+}
+jar {
+    manifest {
+        attributes 'Main-Class' : 'com.example.Main'
+    }
+}
+
+webpagetest
+
+package org.test;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.Assert;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
+
+import static org.testng.Assert.assertTrue;
+
+public class webpagetest {
+    private static WebDriver driver;
+
+    @BeforeTest
+    public void openBrowser() throws InterruptedException {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        Thread.sleep(2000);
+        driver.get("https://girlinfog.github.io/P3_Gradle/");
+    }
+    @Test
+    public void titleValidationTest(){
+        String actualTitle = driver.getTitle();
+        String expectedTitle = "POPPY_STUDIO — Mood Board Portfolio";
+        Assert.assertEquals(actualTitle, expectedTitle);
+        assertTrue(true, "Title should contain 'POPPY_STUDIO'");
+
+    }
+    @AfterTest
+    public void closeBrowser() throws InterruptedException {
+        Thread.sleep(10000);
+        driver.quit();
+    }
+}
